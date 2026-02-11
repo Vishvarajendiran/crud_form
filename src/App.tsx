@@ -1,13 +1,9 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import CandidatePage from "./pages/CandidatePage"
 
 function App() {
-
   return (
     <>
-      <h2>User <b>CRUD</b> Form </h2>
+      <CandidatePage/>
     </>
   )
 }
