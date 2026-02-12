@@ -5,9 +5,6 @@ import type { Candidate } from "../types/types"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { useEffect } from "react"
-// import { createCandidate, getCandidate } from "../api"
-// import { getData,createData } from "../localStorage/localStorage"
-
 
 
 function CandidateForm({ onSubmit, pickedCandidate }: any) {
@@ -20,7 +17,7 @@ function CandidateForm({ onSubmit, pickedCandidate }: any) {
     }
 
     const candidateSchema = z.object({
-        firstName: z.string().min(1, "First Name is required"),
+        firstName: z.string().regex(/^[A-Za-z]+$/, "Only alphabets allowed").min(1, "First Name is required"),
         lastName: z.string().min(1, "Last Name is required"),
         email: z.string().min(1, "Email is required").email("Invalid Email address"),
         phone: z.string().regex(/^[6-9]\d{9}$/, "Invalid Indian phone number")
@@ -58,6 +55,7 @@ function CandidateForm({ onSubmit, pickedCandidate }: any) {
                         error={!!errors[field.name as keyof Candidate]}
                         helperText={errors[field.name as keyof Candidate]?.message}
                         InputLabelProps={{ shrink: true }}
+                        inputProps={{maxLength:field.type==="number"&&10}}
                     />
                 </div>
             ))}

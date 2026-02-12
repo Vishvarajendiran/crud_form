@@ -1,7 +1,7 @@
 import axios from "axios"
 import type { Candidate } from "../types/types"
 
-const API_URL = "http://localhost:3000/users"
+const API_URL = "https://candidate-json-api.onrender.com/candidates"
 
 const getCandidate = async()=>{
     const response = await axios.get<Candidate[]>(API_URL)
