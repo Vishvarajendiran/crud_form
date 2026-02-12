@@ -21,7 +21,7 @@ export const candidateFormConfig = [
     {
         name: "phone",
         label: "Phone Number",
-        type: "Number",
+        type: "number",
         required: true
     },
 

@@ -1,4 +1,4 @@
-import { Button, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, } from "@mui/material";
+import { Button, CircularProgress, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, } from "@mui/material";
 import type { Candidate } from "../types/types";
 import { icons } from "../icons";
 
@@ -10,16 +10,21 @@ type Props = {
 }
 export default function CandidateList({ candidates, loading, onEdit, onDelete }: Props) {
 
-    if (loading) {
-        // return <CircularProgress />;
-    }
-
     return (
 
         <div className="">
             {candidates?.length ? (
-                <TableContainer component={Paper}  sx={{ overflowX: "auto" }}>
-                    <Table sx={{ minWidth: 600 }}>
+                <TableContainer component={Paper} sx={{
+                    maxHeight: 550,
+                    overflowY: "auto",
+                    overflowX: "auto"
+                }}>
+
+                    {loading ? (
+                        <div className="d-flex justify-content-center align-items-center" style={{minHeight:450}}>
+                            <CircularProgress size={24} />
+                        </div>
+                    ) : (<Table stickyHeader sx={{ minWidth: 600 }}>
                         <TableHead >
                             <TableRow>
                                 <TableCell>First Name</TableCell>
@@ -40,20 +45,22 @@ export default function CandidateList({ candidates, loading, onEdit, onDelete }:
                                     <TableCell>{candidate.phone}</TableCell>
                                     <TableCell>
                                         <Button onClick={() => onEdit(candidate)}>
-                                            <img src={icons.editCandidate} alt="Edit"/>
+                                            <img src={icons.editCandidate} alt="Edit" />
                                         </Button>
                                     </TableCell>
                                     <TableCell>
                                         <Button onClick={() => candidate.id && onDelete(candidate.id)}>
-                                           <img src={icons.deleteCandidate} alt="Delete"width={20} />
+                                            <img src={icons.deleteCandidate} alt="Delete" width={20} />
                                         </Button>
                                     </TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
-                    </Table>
+                    </Table>)}
+
+
                 </TableContainer>
-            ) : (<div className="h5 d-flex align-items-center" > No Candidates Found..!</div>)}
+            ) : (<div className="h5 d-flex justify-content-center align-items-center" style={{minHeight:450}} > No Candidates Found..!</div>)}
 
         </div>
 
